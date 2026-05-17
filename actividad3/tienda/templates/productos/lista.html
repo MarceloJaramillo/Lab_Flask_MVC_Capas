@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block titulo %}Productos{% endblock %}
+
+{% block contenido %}
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h2>Catálogo de productos</h2>
+            <p>
+                Esta versión usa arquitectura en capas: controlador, servicio,
+                repositorio y modelo.
+            </p>
+        </div>
+
+        <a href="{{ url_for('productos.agregar') }}" class="btn btn-success">
+            + Agregar producto
+        </a>
+    </div>
+
+    <div class="architecture-box">
+        <strong>Flujo:</strong>
+        Controller recibe la solicitud → Service valida reglas de negocio →
+        Repository gestiona los datos → Model representa el producto.
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre del producto</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.id }}</td>
+                    <td>{{ producto.nombre }}</td>
+                    <td class="price">S/ {{ "%.2f"|format(producto.precio) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="empty-state">
+                        No hay productos registrados.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

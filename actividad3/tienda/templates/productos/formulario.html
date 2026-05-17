@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block titulo %}Agregar producto{% endblock %}
+
+{% block contenido %}
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h2>Agregar producto</h2>
+            <p>
+                El controlador recibe el formulario, el servicio valida los datos
+                y el repositorio almacena el producto.
+            </p>
+        </div>
+    </div>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="nombre">Nombre del producto</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Ejemplo: Monitor"
+                value="{{ nombre or '' }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input
+                type="text"
+                id="precio"
+                name="precio"
+                placeholder="Ejemplo: 450.00"
+                value="{{ precio or '' }}"
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">
+                Guardar producto
+            </button>
+
+            <a href="{{ url_for('productos.listar') }}" class="btn btn-secondary">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}
